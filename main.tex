@@ -1,0 +1,119 @@
+%------------------------------------------------------------
+% Resume Template - Clean, classic LaTeX serif (Latin Modern)
+% Compile with: xelatex
+%------------------------------------------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[left=0.7in,right=0.7in,top=0.6in,bottom=0.6in]{geometry}
+\usepackage{fontspec}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+% ---------- Fonts (classic LaTeX look) ----------
+\setmainfont{Latin Modern Roman}
+\newfontfamily\headingfont{Latin Modern Roman}
+
+% ---------- Page setup ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\raggedright
+
+% ---------- Colors ----------
+\definecolor{linkblue}{HTML}{0563C1}
+\definecolor{rulegray}{HTML}{2F2F2F}
+
+% ---------- Link helper: blue + underlined, like Word ----------
+\newcommand{\weblink}[2]{\href{#1}{\textcolor{linkblue}{\underline{#2}}}}
+
+% ---------- Section formatting ----------
+\titleformat{\section}
+  {\large\bfseries}
+  {}{0em}{}
+  [\vspace{-6pt}\textcolor{rulegray}{\rule{\textwidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+% ---------- Header ----------
+% \resumeHeader{Name}{contact line}
+\newcommand{\resumeHeader}[2]{%
+  \begin{center}
+    {\fontsize{22}{26}\selectfont #1}\\[5pt]
+    {\fontsize{10.5}{14}\selectfont #2}
+  \end{center}
+  \vspace{-6pt}
+}
+
+% ---------- Skills line: \skill{Label}{items} ----------
+\newcommand{\skill}[2]{\textbf{#1:} #2\\[1.5pt]}
+
+% ---------- Entry heading: \entry{Title}{Right side (dates/link)} ----------
+\newcommand{\entry}[2]{%
+  \vspace{2pt}
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & \textbf{#2}
+  \end{tabular*}\\[1pt]
+}
+
+% ---------- Subtitle (role / project subtitle), italic ----------
+\newcommand{\role}[1]{\textit{#1}\\[2pt]}
+
+% ---------- Bullet list ----------
+\newlist{bullets}{itemize}{1}
+\setlist[bullets]{
+  label=\textbullet,
+  leftmargin=0.28in,
+  labelsep=0.10in,
+  topsep=2pt,
+  parsep=0pt,
+  itemsep=2pt,
+  partopsep=0pt
+}
+
+% ---------- Small vertical gap between entries ----------
+\newcommand{\entrygap}{\vspace{7pt}}
+
+% ---------- Thin separator between entries within a section ----------
+\definecolor{sepgray}{HTML}{BFBFBF}
+\newcommand{\entrysep}{%
+  \vspace{6pt}%
+  {\textcolor{sepgray}{\rule{\textwidth}{0.4pt}}}\\[-2pt]%
+  \vspace{4pt}%
+}
+
+%------------------------------------------------------------
+\begin{document}
+
+\resumeHeader{Nombre Completo}{%
+  correo@ejemplo.com \, | \, +506 0000 0000 \, | \, \weblink{https://github.com/usuario}{github.com/usuario} \, | \\
+  \weblink{https://linkedin.com/in/usuario}{linkedin.com/in/usuario}
+}
+
+\section{Skills}
+\skill{Languages}{...}
+\skill{Backend \& Systems}{...}
+
+\section{Experience}
+\entry{Empresa}{Mes Año - Mes Año}
+\role{Puesto}
+Párrafo descriptivo del rol.\\[2pt]
+\textbf{Key Contributions:}
+\begin{bullets}
+  \item Logro uno.
+  \item Logro dos.
+\end{bullets}
+
+\section{Education}
+\entry{Universidad}{Expected Mes Año}
+\role{Título}
+
+\end{document}

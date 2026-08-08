@@ -1,0 +1,10 @@
+# Auxiliares de LaTeX
+build/
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Datos personales: se conservan en local, no se publican
+Jose_Fabian_Zumbado_Ruiz_*.tex
+resumes/Jose_Fabian_Zumbado_Ruiz_*.pdf
